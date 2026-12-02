@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velnora Labs — Sonidry for iPhone</title>
+<meta name="description" content="Velnora Labs builds focused iOS apps. Sonidry measures your iPhone speakers, cleans out water and dust with sound, then re-checks the result.">
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--ink:#eef1fb;--mute:#98a1bd;--line:#262e47;--lime:#c8ff4d;--violet:#8b7bff;--coral:#ff7a66}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:96px 0;scroll-margin-top:60px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(44px,8.5vw,108px);font-weight:800}
+h2{font-size:clamp(30px,4.6vw,54px);margin-bottom:18px}
+h1 em,h2 em{font-style:normal;font-family:"New York",Georgia,serif;font-weight:400;font-style:italic;color:var(--lime)}
+.mono{font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.lead{color:var(--mute);font-size:18px;max-width:560px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.brand i{font-style:normal;color:var(--lime)}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:700;border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#10150a}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.hero{padding:84px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-160px;background:radial-gradient(circle,rgba(139,123,255,.35),transparent 65%);pointer-events:none}
+.hero h1{margin:18px 0 26px;position:relative}
+.scope{margin-top:60px;border:1px solid var(--line);border-radius:28px;background:var(--panel);overflow:hidden;position:relative}
+.scope canvas{display:block;width:100%;height:240px}
+.scope-bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px;border-top:1px solid var(--line);align-items:center}
+.scope-bar button{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:600 13px inherit;cursor:pointer}
+.scope-bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scope-bar p{margin-left:auto;font-size:13px;color:var(--mute)}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;margin-top:40px}
+.ticker div{display:inline-block;animation:slide 30s linear infinite}
+.ticker span{margin:0 28px;color:var(--mute);font:600 13px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
+.ticker span:before{content:"●";color:var(--lime);margin-right:14px;font-size:9px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.step{padding:32px 28px 0 0}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step b{display:block;font:800 76px/1 inherit;font-size:76px;color:transparent;-webkit-text-stroke:1px var(--violet);margin-bottom:22px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:var(--mute)}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
+.cell{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.cell h3{font-size:23px}
+.cell p,.cell li{color:var(--mute);font-size:15px}
+.cell ul{list-style:none}
+.cell li{padding:7px 0;border-top:1px solid var(--line)}
+.wide{grid-column:span 4}
+.cell.lime{background:var(--lime);border-color:var(--lime);color:#10150a}
+.cell.lime p,.cell.lime li{color:#2c3a12;border-color:rgba(16,21,10,.18)}
+.cell.lime .mono{color:#3d5200}
+.cell.violet{background:var(--violet);border-color:var(--violet);color:#0d0a24}
+.cell.violet p,.cell.violet li{color:#1d1850;border-color:rgba(13,10,36,.22)}
+.cell.violet .mono{color:#1d1850}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px;margin-top:auto}
+.bars i{flex:1;background:var(--violet);border-radius:4px 4px 0 0;opacity:.45}
+.bars i:nth-child(n+8){background:var(--lime);opacity:1}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.plans{display:grid;gap:14px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.plan.best{border-color:var(--lime)}
+.plan strong{font-size:34px;letter-spacing:-.03em}
+.fine{font-size:13px;color:var(--mute)}
+
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);padding-top:10px}
+.notice{margin-top:32px;border-left:3px solid var(--coral);padding:4px 0 4px 18px;color:var(--mute);font-size:14px}
+
+.cta{background:var(--lime);color:#10150a;border-radius:36px;padding:72px 32px;text-align:center}
+.cta p{max-width:520px;margin:0 auto 28px}
+.cta .btn{background:#10150a;color:var(--ink);border-color:#10150a}
+footer{padding:56px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:28px}
+footer nav{gap:20px;flex-wrap:wrap}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  section{padding:68px 0}
+  #menu{display:block}
+  header nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:14px;padding:20px}
+  header nav.open{display:flex}
+  .steps,.split{grid-template-columns:minmax(0,1fr)}
+  .step,.step+.step{padding:30px 0 0;border-left:0}
+  .cell,.wide{grid-column:span 6}
+  .scope-bar p{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">velnora<i>/</i>labs</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#premium">Premium</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:velnoralabs@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="mono">Velnora Labs presents · Sonidry for iPhone</p>
+      <h1>Wet speaker?<br>Push it out.<br><em>Then prove it.</em></h1>
+      <p class="lead">Sonidry: Eject Water &amp; Dust measures how your speakers really sound, cleans them with tuned tones, and re-checks so you can see the difference.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://apps.apple.com/app/sonidry-eject-water-dust/id6829470967" target="_blank" rel="noopener">Download on the App Store ↗</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <div class="scope">
+        <canvas id="wave" role="img" aria-label="Animated sound wave illustrating the cleaning programs"></canvas>
+        <div class="scope-bar" role="group" aria-label="Cleaning program preview">
+          <button data-mode="quick" aria-pressed="true">Quick</button>
+          <button data-mode="dust" aria-pressed="false">Dust</button>
+          <button data-mode="max" aria-pressed="false">Max Power</button>
+          <button data-mode="manual" aria-pressed="false">Manual</button>
+          <p>Visual preview only — no sound is played on this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div id="tick">
+    <span>Speaker health score</span><span>Water eject tones</span><span>Dust clean</span><span>dB noise meter</span><span>Left / right test</span><span>Mic check</span><span>7-day care plan</span><span>On-device AI</span>
+  </div></div>
+
+  <section id="how">
+    <div class="wrap reveal">
+      <p class="mono">How it works</p>
+      <h2>Measure, clean, <em>compare.</em></h2>
+      <p class="lead">A tone alone is a guess. Sonidry gives you a reading before and after.</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Check up</h3><p>A short tone sweep plays while your microphone measures each speaker's frequency response. It takes about a minute.</p></div>
+        <div class="step"><b>02</b><h3>Clean</h3><p>Pick Quick, Dust, Max Power or Manual. Sound vibrations help move water and dust out of the speaker grille.</p></div>
+        <div class="step"><b>03</b><h3>Re-check</h3><p>An automatic second measurement follows every clean, with a before/after comparison against your own baseline.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap reveal">
+      <p class="mono">Features</p>
+      <h2>A small lab <em>in your pocket.</em></h2>
+      <div class="bento">
+        <article class="cell wide">
+          <p class="mono">Diagnosis</p>
+          <h3>0–100 Speaker Health score</h3>
+          <p>Each speaker gets its own score and an easy-to-read response graph that flags muffled highs, rattle and left/right imbalance.</p>
+          <div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:94%"></i><i style="height:86%"></i><i style="height:100%"></i><i style="height:90%"></i></div>
+        </article>
+        <article class="cell lime">
+          <p class="mono">One tap</p>
+          <h3>Start cleaning fast</h3>
+          <ul><li>Control Center</li><li>Action Button</li><li>Home Screen widget</li></ul>
+        </article>
+        <article class="cell violet">
+          <p class="mono">On-device AI</p>
+          <h3>Plain-words explanations</h3>
+          <p>An assistant powered by Apple Intelligence explains your latest check-up. It runs on your iPhone. Requires a supported device.</p>
+        </article>
+        <article class="cell">
+          <p class="mono">Audio tools</p>
+          <h3>Test everything</h3>
+          <ul><li>Noise meter (dB) with photo snapshot</li><li>Left / right speaker test</li><li>Check for each built-in mic</li><li>3-tone quick check</li></ul>
+        </article>
+        <article class="cell">
+          <p class="mono">Care plan</p>
+          <h3>7 days after a splash</h3>
+          <p>A simple daily check-up and clean routine, score trends over time and a full history of every session.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="premium">
+    <div class="wrap split reveal">
+      <div>
+        <p class="mono">Sonidry Premium</p>
+        <h2>Free to download. <em>Premium unlocks all.</em></h2>
+        <p class="lead">Subscriptions are billed to your Apple ID and renew automatically unless canceled at least 24 hours before the current period ends.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><div><h3>Weekly</h3><p class="fine">For a one-off rescue</p></div><strong>$4.99</strong></div>
+        <div class="plan best"><div><h3>Yearly</h3><p class="fine">For regular care</p></div><strong>$29.99</strong></div>
+        <p class="fine">US prices. Local pricing is shown in the App Store before you confirm. Manage or cancel in your App Store account settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap split reveal">
+      <div>
+        <p class="mono">FAQ</p>
+        <h2>Good to <em>know.</em></h2>
+        <p class="notice">Sonidry is not a repair service and cannot fix hardware or internal liquid damage. If your device was submerged or the sound does not improve, contact Apple or an authorized service provider.</p>
+      </div>
+      <div>
+        <details open><summary>Does it really remove water?</summary><p>Sound vibrations can help move water and dust out of the speaker grille. Results vary with the amount of liquid or debris and the condition of your device.</p></details>
+        <details><summary>How should I hold my iPhone while cleaning?</summary><p>Remove any case or cover and keep the speaker facing down.</p></details>
+        <details><summary>Are the measurements lab-grade?</summary><p>No. They use your iPhone's built-in microphone and are meant for comparing your own results over time.</p></details>
+        <details><summary>What do I need to run it?</summary><p>An iPhone with iOS 16.0 or later. AI features additionally require Apple Intelligence support.</p></details>
+        <details><summary>How do I cancel or get a refund?</summary><p>Cancel in your App Store account settings. Refunds are handled by Apple at reportaproblem.apple.com.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <div class="cta">
+        <h2>Hear your iPhone clearly again.</h2>
+        <p>Questions or feedback? Write to us at <a href="mailto:velnoralabs@gmail.com"><b>velnoralabs@gmail.com</b></a></p>
+        <a class="btn" href="https://apps.apple.com/app/sonidry-eject-water-dust/id6829470967" target="_blank" rel="noopener">Get Sonidry ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="year">2026</span> Velnora Labs</span>
+    <nav>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:velnoralabs@gmail.com">velnoralabs@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.year').forEach(e => e.textContent = new Date().getFullYear());
+
+const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', () => setMenu(false));
+
+const tick = document.getElementById('tick');
+tick.innerHTML += tick.innerHTML; // duplicate for a seamless loop
+
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+const canvas = document.getElementById('wave'), ctx = canvas.getContext('2d');
+const modes = {
+  quick:  { freq: 3,  amp: .55, speed: 2 },
+  dust:   { freq: 9,  amp: .35, speed: 5 },
+  max:    { freq: 5,  amp: .85, speed: 4 },
+  manual: { freq: 2,  amp: .40, speed: 1 }
+};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = modes.quick, cur = { ...target }, phase = 0, last = 0, w = 0, h = 0;
+
+function resize() {
+  const r = devicePixelRatio || 1;
+  w = canvas.clientWidth; h = canvas.clientHeight;
+  canvas.width = w * r; canvas.height = h * r;
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw();
+}
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  [['#c8ff4d', 1, 0], ['#8b7bff', .7, 1.6], ['#ff7a66', .4, 3.1]].forEach(([color, scale, offset]) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+    for (let x = 0; x <= w; x += 3) {
+      const t = x / w, envelope = Math.sin(Math.PI * t);
+      const y = h / 2 + Math.sin(t * cur.freq * Math.PI * 2 - phase + offset) * envelope * cur.amp * scale * h / 2;
+      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  });
+}
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  for (const k in cur) cur[k] += (target[k] - cur[k]) * .07;
+  phase += dt * cur.speed * 2;
+  draw();
+  requestAnimationFrame(loop);
+}
+document.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  target = modes[btn.dataset.mode];
+  if (still) { cur = { ...target }; draw(); }
+}));
+addEventListener('resize', resize);
+resize();
+if (!still) requestAnimationFrame(loop);
+</script>
+</body>
+</html>
