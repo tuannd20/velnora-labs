@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lensguard: Smart Glasses Detector — Velnora Labs</title>
+<meta name="description" content="Lensguard scans nearby Bluetooth and Wi-Fi for signals that may match camera smart glasses and trackers, with guard mode and room check tools. Results are hints, not proof.">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html">velnora<i>/</i>labs</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#features">Features</a>
+      <a href="#tools">Room check</a>
+      <a href="#pro">Pro</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="mono">Velnora Labs presents · Lensguard for iPhone</p>
+      <h1>Notice the <em>lens</em> before it notices you.</h1>
+      <p class="lead">Lensguard scans nearby Bluetooth and Wi-Fi for signals that may match camera smart glasses and trackers, so you can look closer and decide what to do. Results are hints, not proof.</p>
+      <div class="actions">
+        <a class="btn primary soon" href="#features" aria-disabled="true">Coming soon to the App Store</a>
+        <a class="btn" href="#features">See what it does</a>
+      </div>
+      <div class="chips"><span>Utilities</span><span>iPhone</span><span>Free to start · Pro optional</span><span>Scan data stays on your device</span></div>
+
+      <div class="scope" aria-label="Animated radar illustration">
+        <canvas id="radar" class="radar"></canvas>
+        <div class="scope-bar">
+          <button data-mode="both" aria-pressed="true">Bluetooth + Wi-Fi</button>
+          <button data-mode="ble" aria-pressed="false">Bluetooth</button>
+          <button data-mode="wifi" aria-pressed="false">Wi-Fi</button>
+          <p>Illustration only. Not real scan data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap reveal">
+      <p class="mono">What it does</p>
+      <h2>Scan. Guard. <em>Look closer.</em></h2>
+      <p class="lead">Lensguard points out signals worth a second look and gives you tools to check the room yourself.</p>
+      <div class="bento">
+        <div class="cell wide lime">
+          <p class="mono">Scan</p>
+          <h3>Nearby signals, matched</h3>
+          <p>Scans Bluetooth and Wi-Fi for signals that may match camera smart glasses and trackers, ranked by how close they seem.</p>
+        </div>
+        <div class="cell violet">
+          <p class="mono">Guard mode</p>
+          <h3>Keeps listening</h3>
+          <p>While the app is open, guard mode alerts you when a matching signal comes close.</p>
+        </div>
+        <div class="cell">
+          <p class="mono">History</p>
+          <h3>Repeat sightings</h3>
+          <p>See devices that keep showing up across scans or places, with alerts when one does.</p>
+        </div>
+        <div class="cell wide">
+          <p class="mono">Guide</p>
+          <h3>Smart glasses, explained</h3>
+          <p>A guide to smart glasses models, what to look for, and what to do if you notice a pair.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap reveal">
+      <p class="mono">Room check</p>
+      <h2>Checking a hotel or <em>rental?</em></h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Magnetic sweep</h3><p>Sweep surfaces with your phone's magnetometer to find unusual readings.</p></div>
+        <div class="step"><b>2</b><h3>Lens finder</h3><p>Use the camera to spot the small reflections camera lenses can give off.</p></div>
+        <div class="step"><b>3</b><h3>AR map &amp; checklist</h3><p>Map the room in AR and work through a checklist, area by area.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="wrap reveal split">
+      <div>
+        <p class="mono">Lensguard Pro</p>
+        <h2>More for people who <em>travel</em> or run a venue.</h2>
+        <p class="lead">Scanning, guard mode, history and the room check tools are free to start. Pro adds the extras below. Pricing is shown in the App Store before you confirm.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><div><p class="mono">Pro</p><p>Full glasses guide</p></div></div>
+        <div class="plan"><div><p class="mono">Pro</p><p>Venue mode for staff to count camera glasses signals at their business</p></div></div>
+        <div class="plan"><div><p class="mono">Pro</p><p>Room report PDF export</p></div></div>
+        <div class="plan best"><div><p class="mono">Pro</p><p>Departure reminders</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="mono">Who it is for</p>
+      <h2>Privacy-conscious people, <em>travellers</em> and venue staff.</h2>
+      <p class="lead">Adults who want awareness of their surroundings, travellers checking hotel rooms or rentals, and staff at bars, gyms, studios and clinics.</p>
+      <p class="notice"><b>Results are hints, not proof.</b> Lensguard cannot guarantee a place is free of cameras and may flag harmless devices. Please do not accuse or confront anyone based only on a result.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap reveal">
+      <p class="mono">FAQ</p>
+      <h2>Good to <em>know.</em></h2>
+      <div>
+        <details open><summary>Does it prove someone is recording?</summary><p>No. It shows signals that may match camera smart glasses or trackers. A match can be a false alarm, and a device can go undetected.</p></details>
+        <details><summary>Does it work in the background?</summary><p>Guard mode keeps listening while the app is open. It does not run as a hidden background service.</p></details>
+        <details><summary>Where does my scan data go?</summary><p>Scans, history and room reports stay on your device. See our <a href="privacy.html" style="color:var(--lime)">Privacy Policy</a>.</p></details>
+        <details><summary>Which permissions does it need?</summary><p>Bluetooth and local network for scanning, motion for the magnetic sweep, camera for the lens finder and AR map, and optionally location and notifications for history and reminders. You can change them anytime in iOS Settings.</p></details>
+        <details><summary>How do I cancel or get a refund?</summary><p>Cancel in your App Store account settings. Refunds are handled by Apple at reportaproblem.apple.com.</p></details>
+        <details><summary>What do I need to run it?</summary><p>An iPhone with iOS 16.0 or later. Some tools need device support.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <div class="cta">
+        <h2>Know what is around you.</h2>
+        <p>Questions or feedback? Write to us at <a href="mailto:velnoralabs@gmail.com"><b>velnoralabs@gmail.com</b></a></p>
+        <a class="btn" href="support.html">Visit Support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="year">2026</span> Velnora Labs</span>
+    <nav>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../index.html">All apps</a>
+      <a href="mailto:velnoralabs@gmail.com">velnoralabs@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="landing.js"></script>
+</body>
+</html>
