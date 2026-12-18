@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velnora Labs — Sonidry for iPhone</title>
-<meta name="description" content="Velnora Labs builds focused iOS apps. Sonidry measures your iPhone speakers, cleans out water and dust with sound, then re-checks the result.">
+<title>Velnora Labs — iOS app studio</title>
+<meta name="description" content="Velnora Labs is an independent studio building focused, privacy-minded iOS utilities. Find our privacy policy, terms of use and support here.">
 <style>
 :root{--bg:#0b0f1a;--panel:#121829;--ink:#eef1fb;--mute:#98a1bd;--line:#262e47;--lime:#c8ff4d;--violet:#8b7bff;--coral:#ff7a66}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,6 +73,7 @@ nav a:hover{color:var(--ink)}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .plans{display:grid;gap:14px}
+a.plan{color:inherit}
 .plan{border:1px solid var(--line);border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .plan.best{border-color:var(--lime)}
 .plan strong{font-size:34px;letter-spacing:-.03em}
@@ -115,120 +116,97 @@ footer nav{gap:20px;flex-wrap:wrap}
     <a class="brand" href="#top">velnora<i>/</i>labs</a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#pro">Pro</a>
+      <a href="#about">About</a>
+      <a href="#approach">Approach</a>
+      <a href="#policies">Policies</a>
       <a href="#faq">FAQ</a>
-      <a href="lensguard/index.html">Lensguard</a>
       <a href="support.html">Support</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+  <section class="hero">
     <div class="wrap">
-      <p class="mono">Velnora Labs presents · Sonidry for iPhone</p>
-      <h1>Wet speaker?<br>Push it out.<br><em>Then prove it.</em></h1>
-      <p class="lead">Sonidry: Eject Water &amp; Dust measures how your speakers really sound, cleans them with tuned tones, and re-checks so you can see the difference.</p>
+      <p class="mono">Independent iOS app studio</p>
+      <h1>Small apps. <em>Clear</em> rules.</h1>
+      <p class="lead">Velnora Labs designs and builds focused utility apps for iPhone. We keep what an app measures or sees on your device, and we are open about ads, analytics and the services our apps use.</p>
       <div class="actions">
-        <a class="btn primary" href="https://apps.apple.com/app/sonidry-eject-water-dust/id6829470967" target="_blank" rel="noopener">Download on the App Store ↗</a>
-        <a class="btn" href="#how">See how it works</a>
+        <a class="btn primary" href="#policies">Read our policies</a>
+        <a class="btn" href="support.html">Get support</a>
       </div>
-      <div class="scope">
-        <canvas id="wave" role="img" aria-label="Animated sound wave illustrating the cleaning programs"></canvas>
-        <div class="scope-bar" role="group" aria-label="Cleaning program preview">
-          <button data-mode="quick" aria-pressed="true">Quick</button>
-          <button data-mode="dust" aria-pressed="false">Dust</button>
-          <button data-mode="max" aria-pressed="false">Max Power</button>
-          <button data-mode="manual" aria-pressed="false">Manual</button>
-          <p>Visual preview only — no sound is played on this page.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap reveal">
+      <p class="mono">About the studio</p>
+      <h2>Tools that do one job <em>well.</em></h2>
+      <p class="lead">We are a small team based in Vietnam. Our apps live on the Apple App Store and use the iPhone's own sensors and on-device processing wherever we can.</p>
+      <div class="bento">
+        <div class="cell wide lime">
+          <p class="mono">What we build</p>
+          <h3>Focused iPhone utilities</h3>
+          <p>Practical apps that use the microphone, camera, wireless radios and motion sensors for a clear purpose, with simple screens and honest results.</p>
+        </div>
+        <div class="cell violet">
+          <p class="mono">Where</p>
+          <h3>App Store only</h3>
+          <p>Every app follows Apple's App Store Review Guidelines.</p>
+        </div>
+        <div class="cell">
+          <p class="mono">Free to start</p>
+          <h3>Ads or Pro</h3>
+          <p>Apps are free to download. Some show ads, and an optional Pro subscription can remove them or unlock extras.</p>
+        </div>
+        <div class="cell wide">
+          <p class="mono">Support</p>
+          <h3>A real inbox</h3>
+          <p>Write to <a href="mailto:velnoralabs@gmail.com"><b>velnoralabs@gmail.com</b></a> and a person from the team replies, usually within a few business days.</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="ticker" aria-hidden="true"><div id="tick">
-    <span>Speaker health score</span><span>Water eject tones</span><span>Dust clean</span><span>dB noise meter</span><span>Left / right test</span><span>Mic check</span><span>7-day care plan</span><span>On-device AI</span>
-  </div></div>
-
-  <section id="how">
+  <section id="approach">
     <div class="wrap reveal">
-      <p class="mono">How it works</p>
-      <h2>Measure, clean, <em>compare.</em></h2>
-      <p class="lead">A tone alone is a guess. Sonidry gives you a reading before and after.</p>
+      <p class="mono">Our approach</p>
+      <h2>Three promises we <em>keep.</em></h2>
       <div class="steps">
-        <div class="step"><b>01</b><h3>Check up</h3><p>A short tone sweep plays while your microphone measures each speaker's frequency response. It takes about a minute.</p></div>
-        <div class="step"><b>02</b><h3>Clean</h3><p>Pick Quick, Dust, Max Power or Manual. Sound vibrations help move water and dust out of the speaker grille.</p></div>
-        <div class="step"><b>03</b><h3>Re-check</h3><p>An automatic second measurement follows every clean, with a before/after comparison against your own baseline.</p></div>
+        <div class="step"><b>1</b><h3>On-device first</h3><p>Measurements, photos, camera frames, scan results and history stay on your phone. We do not receive them.</p></div>
+        <div class="step"><b>2</b><h3>Transparent services</h3><p>Where an app uses Google AdMob, Firebase, Adjust or the Meta SDK, our Privacy Policy lists what each one collects and how to opt out.</p></div>
+        <div class="step"><b>3</b><h3>You choose</h3><p>No accounts. Tracking only if you tap Allow on Apple's prompt, and consent choices where the law requires them.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="wrap reveal">
-      <p class="mono">Features</p>
-      <h2>A small lab <em>in your pocket.</em></h2>
-      <div class="bento">
-        <article class="cell wide">
-          <p class="mono">Diagnosis</p>
-          <h3>0–100 Speaker Health score</h3>
-          <p>Each speaker gets its own score and an easy-to-read response graph that flags muffled highs, rattle and left/right imbalance.</p>
-          <div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:94%"></i><i style="height:86%"></i><i style="height:100%"></i><i style="height:90%"></i></div>
-        </article>
-        <article class="cell lime">
-          <p class="mono">One tap</p>
-          <h3>Start cleaning fast</h3>
-          <ul><li>Control Center</li><li>Action Button</li><li>Home Screen widget</li></ul>
-        </article>
-        <article class="cell violet">
-          <p class="mono">On-device AI</p>
-          <h3>Plain-words explanations</h3>
-          <p>An assistant powered by Apple Intelligence explains your latest check-up. It runs on your iPhone. Requires a supported device.</p>
-        </article>
-        <article class="cell">
-          <p class="mono">Audio tools</p>
-          <h3>Test everything</h3>
-          <ul><li>Noise meter (dB) with photo snapshot</li><li>Left / right speaker test</li><li>Check for each built-in mic</li><li>3-tone quick check</li></ul>
-        </article>
-        <article class="cell">
-          <p class="mono">Care plan</p>
-          <h3>7 days after a splash</h3>
-          <p>A simple daily check-up and clean routine, score trends over time and a full history of every session.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="pro">
-    <div class="wrap split reveal">
+  <section id="policies">
+    <div class="wrap reveal split">
       <div>
-        <p class="mono">Sonidry Pro</p>
-        <h2>Free to use. <em>Pro removes ads.</em></h2>
-        <p class="lead">Sonidry is supported by ads. Subscribe to Pro if you would rather not see them. Pro does not change how the check-up, cleaning or tools work.</p>
+        <p class="mono">Policies</p>
+        <h2>One set of terms for <em>every app.</em></h2>
+        <p class="lead">These pages apply to all Velnora Labs iOS apps and are the policy links we provide to Apple.</p>
+        <p class="notice">Some apps give hints rather than proof, for example when scanning for nearby signals. Each app's App Store page and these policies explain what to expect.</p>
       </div>
       <div class="plans">
-        <div class="plan"><div><h3>Free</h3><p class="fine">All tools, with ads</p></div><strong>$0</strong></div>
-        <div class="plan best"><div><h3>Pro</h3><p class="fine">No ads. Weekly or yearly</p></div><strong>Ad-free</strong></div>
-        <p class="fine">Prices are shown in the App Store before you confirm. Payment is charged to your Apple ID and renews automatically unless canceled at least 24 hours before the period ends. Manage or cancel in your App Store account settings.</p>
+        <a class="plan" href="privacy.html"><div><p class="mono">Privacy Policy</p><p class="fine">Data, third-party SDKs, tracking and your rights</p></div><strong>→</strong></a>
+        <a class="plan" href="terms.html"><div><p class="mono">Terms of Use</p><p class="fine">Licence, content policy, subscriptions and ads</p></div><strong>→</strong></a>
+        <a class="plan best" href="support.html"><div><p class="mono">Support</p><p class="fine">Help, restore, cancel, refunds, deleting data</p></div><strong>→</strong></a>
       </div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="wrap split reveal">
+    <div class="wrap reveal">
+      <p class="mono">FAQ</p>
+      <h2>Good to <em>know.</em></h2>
       <div>
-        <p class="mono">FAQ</p>
-        <h2>Good to <em>know.</em></h2>
-        <p class="notice">Sonidry is not a repair service and cannot fix hardware or internal liquid damage. If your device was submerged or the sound does not improve, contact Apple or an authorized service provider.</p>
-      </div>
-      <div>
-        <details open><summary>Is Sonidry free?</summary><p>Yes. Sonidry is free to use and shows ads. Sonidry Pro is an optional subscription that removes them. See our <a href="privacy.html" style="color:var(--lime)">Privacy Policy</a> for how ads and analytics work.</p></details>
-        <details><summary>Does it really remove water?</summary><p>Sound vibrations can help move water and dust out of the speaker grille. Results vary with the amount of liquid or debris and the condition of your device.</p></details>
-        <details><summary>How should I hold my iPhone while cleaning?</summary><p>Remove any case or cover and keep the speaker facing down.</p></details>
-        <details><summary>Are the measurements lab-grade?</summary><p>No. They use your iPhone's built-in microphone and are meant for comparing your own results over time.</p></details>
-        <details><summary>What do I need to run it?</summary><p>An iPhone with iOS 16.0 or later. AI features additionally require Apple Intelligence support.</p></details>
-        <details><summary>How do I cancel or get a refund?</summary><p>Cancel in your App Store account settings. Refunds are handled by Apple at reportaproblem.apple.com.</p></details>
+        <details open><summary>Are your apps free?</summary><p>Yes. Apps are free to download. Some are supported by ads, and an optional Pro subscription may remove ads or unlock extra features. See our <a href="terms.html" style="color:var(--lime)">Terms of Use</a>.</p></details>
+        <details><summary>Which third-party services do your apps use?</summary><p>Ad-supported apps may include Google AdMob, Google UMP, Firebase, Adjust and the Meta SDK. What each collects is listed in the <a href="privacy.html" style="color:var(--lime)">Privacy Policy</a>.</p></details>
+        <details><summary>Do you receive my measurements or photos?</summary><p>No. Content created or measured in an app is processed and stored on your device and is not sent to us or to our SDK providers.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. Our apps have no sign-in.</p></details>
+        <details><summary>How do I cancel or get a refund?</summary><p>Cancel in your App Store subscription settings. Refunds are handled by Apple at reportaproblem.apple.com. More on the <a href="support.html" style="color:var(--lime)">support page</a>.</p></details>
+        <details><summary>How do I ask for my data to be deleted?</summary><p>On-device data is removed by deleting it in the app or deleting the app. For anything we hold, email us and we will help.</p></details>
       </div>
     </div>
   </section>
@@ -236,9 +214,9 @@ footer nav{gap:20px;flex-wrap:wrap}
   <section>
     <div class="wrap reveal">
       <div class="cta">
-        <h2>Hear your iPhone clearly again.</h2>
-        <p>Questions or feedback? Write to us at <a href="mailto:velnoralabs@gmail.com"><b>velnoralabs@gmail.com</b></a></p>
-        <a class="btn" href="https://apps.apple.com/app/sonidry-eject-water-dust/id6829470967" target="_blank" rel="noopener">Get Sonidry ↗</a>
+        <h2>Questions or feedback?</h2>
+        <p>Write to us at <a href="mailto:velnoralabs@gmail.com"><b>velnoralabs@gmail.com</b></a></p>
+        <a class="btn" href="support.html">Visit Support</a>
       </div>
     </div>
   </section>
@@ -248,7 +226,6 @@ footer nav{gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <span>© <span class="year">2026</span> Velnora Labs</span>
     <nav>
-      <a href="lensguard/index.html">Lensguard</a>
       <a href="support.html">Support</a>
       <a href="terms.html">Terms of Use</a>
       <a href="privacy.html">Privacy Policy</a>
@@ -259,15 +236,10 @@ footer nav{gap:20px;flex-wrap:wrap}
 
 <script>
 document.querySelectorAll('.year').forEach(e => e.textContent = new Date().getFullYear());
-
 const menu = document.getElementById('menu'), nav = document.getElementById('nav');
 const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => setMenu(false));
-
-const tick = document.getElementById('tick');
-tick.innerHTML += tick.innerHTML; // duplicate for a seamless loop
-
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
   const io = new IntersectionObserver(list => list.forEach(e => {
@@ -275,51 +247,6 @@ if ('IntersectionObserver' in window) {
   }), { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
-
-const canvas = document.getElementById('wave'), ctx = canvas.getContext('2d');
-const modes = {
-  quick:  { freq: 3,  amp: .55, speed: 2 },
-  dust:   { freq: 9,  amp: .35, speed: 5 },
-  max:    { freq: 5,  amp: .85, speed: 4 },
-  manual: { freq: 2,  amp: .40, speed: 1 }
-};
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let target = modes.quick, cur = { ...target }, phase = 0, last = 0, w = 0, h = 0;
-
-function resize() {
-  const r = devicePixelRatio || 1;
-  w = canvas.clientWidth; h = canvas.clientHeight;
-  canvas.width = w * r; canvas.height = h * r;
-  ctx.setTransform(r, 0, 0, r, 0, 0);
-  draw();
-}
-function draw() {
-  ctx.clearRect(0, 0, w, h);
-  [['#c8ff4d', 1, 0], ['#8b7bff', .7, 1.6], ['#ff7a66', .4, 3.1]].forEach(([color, scale, offset]) => {
-    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2;
-    for (let x = 0; x <= w; x += 3) {
-      const t = x / w, envelope = Math.sin(Math.PI * t);
-      const y = h / 2 + Math.sin(t * cur.freq * Math.PI * 2 - phase + offset) * envelope * cur.amp * scale * h / 2;
-      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-  });
-}
-function loop(now) {
-  const dt = Math.min((now - last) / 1000, .05); last = now;
-  for (const k in cur) cur[k] += (target[k] - cur[k]) * .07;
-  phase += dt * cur.speed * 2;
-  draw();
-  requestAnimationFrame(loop);
-}
-document.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b === btn));
-  target = modes[btn.dataset.mode];
-  if (still) { cur = { ...target }; draw(); }
-}));
-addEventListener('resize', resize);
-resize();
-if (!still) requestAnimationFrame(loop);
 </script>
 </body>
 </html>
